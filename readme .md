@@ -8,15 +8,19 @@ Interactive clinical visualization dashboard built in R Shiny for exploring 10-y
 
 ## 1. Install & Run (Clean Clone)
 
-**Requirements:** R ($\ge 4.3$) and Git. All exact package versions are pinned in `renv.lock`.
+**Requirements:** R ($\ge 4.3$) and Git. Exact dependency versions are pinned below using `remotes::install_version()`.
 
 ```bash
 # 1. Clone the repository
-git clone <YOUR-GITHUB-REPO-URL> cardiorenal-explorer
-cd cardiorenal-explorer
+git clone https://github.com/ryanattwood/BMI-706.git
+cd BMI-706
 
-# 2. Restore pinned R dependencies from renv.lock
-Rscript -e "if (!requireNamespace('renv', quietly = TRUE)) install.packages('renv', repos = 'https://cloud.r-project.org'); renv::restore(prompt = FALSE)"
+# 2. Install pinned R package versions
+Rscript -e "
+if (!requireNamespace('remotes', quietly = TRUE)) install.packages('remotes', repos = 'https://cloud.r-project.org')
+pkgs <- c(shiny = '1.9.1', bslib = '0.8.0', ggplot2 = '3.5.1', ggiraph = '0.8.10', dplyr = '1.1.4', tidyr = '1.3.1', purrr = '1.0.2', preventr = '0.11.0')
+for (p in names(pkgs)) remotes::install_version(p, version = pkgs[[p]], repos = 'https://cloud.r-project.org', upgrade = 'never')
+"
 
 # 3. Run the application
 Rscript -e "shiny::runApp('app.R', launch.browser = TRUE)"
@@ -26,7 +30,7 @@ Rscript -e "shiny::runApp('app.R', launch.browser = TRUE)"
 
 ## 2. Data Sources & Preparation
 
-The repository includes two ready-to-use files (`nhanes_analytic_cohort.rds` and `nhanes_quantiles.rds`) so no manual download is required to run the app.
+The repository includes two ready-to-use files (`nhanes_analytic_cohort.rds` and `nhanes_quantiles.rds`) in the root directory, so no manual download is required to run the app.
 
 **How data were prepared from public CDC NHANES files (`https://wwwn.cdc.gov/nchs/nhanes/`):**
 1. Downloaded examination and lab `.XPT` files from the **2017–March 2020** (`P_*`) and **2021–2023** (`*_L`) cycles (Demographics, Body Measures, Blood Pressure, Cholesterol, HbA1c, Standard Biochemistry, Urine Albumin/Creatinine, and Diabetes Questionnaire).
@@ -68,23 +72,25 @@ The repository includes two ready-to-use files (`nhanes_analytic_cohort.rds` and
 
 ## 5. AI Use Statement
 
-* **Tools Used:** Google Gemini *(add Claude / ChatGPT / Copilot here if also used by team)*.
+* **Tools Used:** Google Gemini.
 * **Usage:** Assisted with `bslib` layout/CSS slider styling, reactive debouncing/caching to fix plot flashing, `rsconnect` deployment troubleshooting, summarizing pilot usability notes, and drafting documentation. All clinical equations, data processing, and design decisions were verified by the team. Any coding agent instruction files (if used) are committed to the repository root.
 
 ---
 
 ## 6. Third-Party Libraries & Licenses
 
-All libraries used are open-source (exact versions pinned in `renv.lock`):
+All libraries used are open-source:
 
-| Library | License | Role |
-| :--- | :--- | :--- |
-| `shiny` | `GPL-3` | Web application framework (bundles `Ion.RangeSlider`, `MIT`) |
-| `bslib` | `MIT` | Navbar UI, cards, and tooltips (bundles `Bootstrap 5`, `MIT`) |
-| `ggplot2` | `MIT` | Visualization grammar for trajectories, bars, and densities |
-| `ggiraph` | `GPL-3` | Interactive SVG tooltips and click events |
-| `dplyr`, `tidyr`, `purrr` | `MIT` | Data filtering, reshaping, and iteration |
-| `preventr` | `MIT` | AHA PREVENT 10-year cardiovascular risk equations |
-| `renv` | `MIT` | Reproducible dependency lockfile (`renv.lock`) |
-| `haven` *(data prep)* | `MIT` | Reading raw CDC NHANES `.XPT` transport files |
-| `Font Awesome Free` | `CC BY 4.0` / `MIT` | UI and $10 \times 10$ person array icons via `shiny::icon()` |
+| Library | Pinned Version | License | Role |
+| :--- | :--- | :--- | :--- |
+| `shiny` | `1.9.1` | `GPL-3` | Web application framework (bundles `Ion.RangeSlider`, `MIT`) |
+| `bslib` | `0.8.0` | `MIT` | Navbar UI, cards, and tooltips (bundles `Bootstrap 5`, `MIT`) |
+| `ggplot2` | `3.5.1` | `MIT` | Visualization grammar for trajectories, bars, and densities |
+| `ggiraph` | `0.8.10` | `GPL-3` | Interactive SVG tooltips and click events |
+| `dplyr` | `1.1.4` | `MIT` | Data filtering and summarization |
+| `tidyr` | `1.3.1` | `MIT` | Data reshaping |
+| `purrr` | `1.0.2` | `MIT` | Functional iteration |
+| `preventr` | `0.11.0` | `MIT` | AHA PREVENT 10-year cardiovascular risk equations |
+| `remotes` | `2.5.0` | `MIT` | Installing pinned CRAN package versions |
+| `haven` *(data prep)* | `2.5.4` | `MIT` | Reading raw CDC NHANES `.XPT` transport files |
+| `Font Awesome Free` | `6.x` | `CC BY 4.0` / `MIT` | UI and $10 \times 10$ person array icons via `shiny::icon()` |
